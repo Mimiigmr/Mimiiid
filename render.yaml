@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: id-finder-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: FORCE_CHANNEL
+        sync: false
+      - key: FORCE_LINK
+        sync: false
+    # Free plan wipes bot.db on every restart/deploy. For permanent data use a paid
+    # plan, uncomment this and set DB_PATH=/data/bot.db:
+    # disk:
+    #   name: botdata
+    #   mountPath: /data
+    #   sizeGB: 1
